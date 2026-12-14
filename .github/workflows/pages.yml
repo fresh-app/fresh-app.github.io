@@ -24,11 +24,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # Single deploy job since we're just deploying
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -50,6 +46,17 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: ".vitepress/dist"
+
+  # Deploy in its own job, after the build job has finished uploading. When
+  # both steps ran in one job, deploy-pages sometimes could not see the
+  # artifact yet, and a re-run then failed because it found two artifacts.
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
