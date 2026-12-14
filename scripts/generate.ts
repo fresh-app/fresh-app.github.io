@@ -29,7 +29,7 @@ for (const f of glob.sync(".data/results/*.json")) {
   const result = JSON.parse(readFileSync(f, "utf8"));
   console.log(result.generator);
   const frontmatter = {
-    layout: "app",
+    layout: "doc",
     title: result.generator,
     result,
   };

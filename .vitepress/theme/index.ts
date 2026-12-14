@@ -9,7 +9,6 @@ export default {
   ...DefaultTheme,
   Layout: MyLayout,
   enhanceApp({ app }) {
-    console.log("Whee!");
     app.component("GeneratorLinks", GeneratorLinks);
     app.component("GeneratorResult", GeneratorResult);
   },

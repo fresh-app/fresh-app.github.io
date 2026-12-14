@@ -1,5 +1,5 @@
 <script setup>
-import VPButton from 'vitepress/dist/client/theme-default/components/VPButton.vue'
+import { VPButton } from 'vitepress/theme'
 import TerminalOutput from './TerminalOutput.vue'
 import { useData } from 'vitepress'
 import { computed } from 'vue'
