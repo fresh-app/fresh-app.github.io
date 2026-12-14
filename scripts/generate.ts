@@ -28,6 +28,7 @@ const activeGenerators: Set<string> | undefined = existsSync(".data/factory.yml"
 for (const f of glob.sync(".data/results/*.json")) {
   const result = JSON.parse(readFileSync(f, "utf8"));
   console.log(result.generator);
+  const retired = !!activeGenerators && !activeGenerators.has(result.generator);
   const frontmatter = {
     layout: "doc",
     title: result.generator,
@@ -43,6 +44,14 @@ for (const f of glob.sync(".data/results/*.json")) {
       "",
       result.description.replace(/"([^"]+)"$/, "`$1`"),
       "",
+      retired
+        ? [
+            "::: warning Retired",
+            "The factory no longer updates this template. See the [home page](/) for the templates it still makes.",
+            ":::",
+            "",
+          ].join("\n")
+        : "",
       `<GeneratorLinks name="${result.generator}" docs="${
         result.frameworkDocumentationUrl || ""
       }" />`,
@@ -58,7 +67,7 @@ for (const f of glob.sync(".data/results/*.json")) {
     ].join("\n")
   );
   // Keep the page so old links still work, but leave it out of the index.
-  if (activeGenerators && !activeGenerators.has(result.generator)) {
+  if (retired) {
     console.log("  (retired, not listed)");
     continue;
   }
