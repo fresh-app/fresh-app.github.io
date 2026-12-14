@@ -1,8 +1,8 @@
 {
   "devDependencies": {
-    "tsx": "^3.9.0",
-    "vitepress": "^1.0.0-alpha.18",
-    "vue": "^3.2.40"
+    "tsx": "^4.23.16",
+    "vitepress": "^1.6.4",
+    "vue": "^3.5.0"
   },
   "type": "module",
   "scripts": {

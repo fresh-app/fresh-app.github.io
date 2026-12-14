@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import VPButton from 'vitepress/dist/client/theme-default/components/VPButton.vue'
+import { VPButton } from 'vitepress/theme'
 
 const props = defineProps<{
   name: string
